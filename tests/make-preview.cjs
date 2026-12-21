@@ -1,0 +1,7 @@
+const fs=require('fs');
+const data=fs.readFileSync('lib/client.js').toString('base64');
+const html=['<!doctype html><html lang="zh"><meta charset="utf-8"><title>组件库验收</title><div id="root"></div><script>',
+'const React={useState(v){return [v,()=>{}]},createElement(tag,props,...children){if(typeof tag===\"function\")return tag(props||{});const n=document.createElement(tag);for(const [k,v] of Object.entries(props||{})){if(k.startsWith(\"on\"))n.addEventListener(k.slice(2).toLowerCase(),v);else if(k===\"className\")n.className=v;else if(k===\"srcDoc\")n.srcdoc=v;else if(k===\"value\")n.value=v;else if(k!==\"key\")n.setAttribute(k,v)}for(const c of children.flat(Infinity)){if(c==null||c===false)continue;n.append(c instanceof Node?c:document.createTextNode(c))}return n}};window.__ModuleLoader__={load({factory}){const m=factory(()=>React);const slots={inject:(n,f)=>f(),register:(spec,component)=>{if(spec.name===\"main\")document.querySelector(\"#root\").append(component());return ()=>{}}};m.apply({inject:(deps,fn)=>fn({slots})})}};',
+`eval(new TextDecoder().decode(Uint8Array.from(atob('${data}'), c=>c.charCodeAt(0))));`,
+'</script></html>'].join('');
+fs.writeFileSync('tests/preview.html',html);

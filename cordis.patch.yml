@@ -1,0 +1,6 @@
+- insert:
+    - id: lucian-uxui
+      name: dsh-lucian-uxui
+      config:
+        panelId: lucian-uxui
+        panelOrder: 46
