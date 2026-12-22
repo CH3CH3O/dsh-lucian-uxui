@@ -1,37 +1,50 @@
-# Lucian UX/UI 离线组件库
+# Lucian UX/UI 组件库
 
-面向 DeepSeek Harness（DSH）的本地组件目录：浏览 480 个 Lucian UX/UI 组件的中文名称与简介，搜索、分类、查看交互预览并复制上游源码。也可通过本地 CLI 或技能检索组件。目录和构建输入位于本地；**交互预览允许联网，不等于断网沙箱**。
+在 DeepSeek Harness（DSH）中浏览、体验和使用 Lucian UX/UI 组件。组件目录提供中文名称与简介，帮助你快速找到适合页面的交互元素，再把代码交给 AI 编程助手适配项目。
 
-## 功能与使用
+## 你可以做什么
 
-- 在 DSH 侧栏打开「Lucian 组件库」，按名称、用途或编号搜索，也可按分类筛选；选择条目后查看预览和源码。
-- 复制的是基于固定上游版本的组件代码；少量示例姓名和联系方式已在本地替换为虚构姓名及 example.com 保留域地址。目录翻译不改变代码。将组件用于项目时，请审查代码与外部资源，并适配主题、依赖和无障碍要求。
-- CLI 支持 `list`、`search`、`get` 和 `tokens`；技能依赖完整目录结构和本地 CLI。操作步骤见[使用与开发指南](docs/usage-and-development.md)。
+- **浏览 480 个组件**：涵盖按钮、输入框、菜单、卡片、图表、网站区块和动画等。
+- **中文搜索与分类筛选**：按名称、用途或组件编号查找。
+- **交互预览**：在组件库中体验按钮、输入等效果，了解组件的行为。
+- **复制组件代码**：选中组件后复制代码，用于自己的项目或交给 AI 编程助手适配。
+- **通过技能检索**：使用 `lucian-uxui` 技能搜索组件并获取代码和主题样式。
 
-## 部署现状
+## 如何使用
 
-截至本机部署验收时，DSH 曾通过本地项目链接加载侧栏，验证了 480 条目录、搜索和 001 的交互；技能入口另行部署于本机技能目录并验证可加载。发布包包含技能提供器与运行资源。隔离 DSH Web profile 从解包目录加载后，侧栏显示 480 条组件，新会话的 `/lucian` 菜单显示技能；也验证了离线打包和解包后 CLI。该验证通过手动配置本地包完成，并非已验证的一键安装方案。
+### 在 DSH 中浏览
 
-## 安全边界
+在已加载本插件的 DSH 中，打开侧栏的 **Lucian 组件库**。输入关键词或选择分类，点击组件即可查看介绍和交互预览；需要使用时，点击“复制源码”，或展开源码区域手动复制。
 
-交互预览会执行组件内联脚本，可向 HTTP(S) 地址发起请求，包括浏览器可访问的本地网络；请求可能泄露信息。**仅使用模拟数据，勿输入真实、敏感或生产数据。** iframe 使用仅允许脚本的 sandbox 和不透明源，不加载外部脚本；表单提交、弹窗、顶层导航及子框架受限，依赖外部服务或这些能力的组件可能无法完整运行。详见[安全与限制](docs/usage-and-development.md#安全与限制)。
+### 让 AI 助手查找组件
 
-## 开发
+在支持技能调用的 DSH 会话中，调用 `lucian-uxui`，描述你需要的界面或组件，例如：
 
-需要 Node.js。以下测试命令仅适用于包含 `tests/` 的源码仓库；发行包不包含测试文件。在源码仓库根目录运行：
+> 使用 lucian-uxui 帮我找一个适合登录页的邮箱输入组件。
+
+助手可根据需求检索组件，读取代码及主题样式，再结合项目技术栈进行适配。技能需要由 DSH 加载本插件提供的技能资源；安装和调用说明见[使用与开发指南](docs/usage-and-development.md)。
+
+## 使用前请注意
+
+- 组件目录和代码保存在本地，**交互预览可能访问网络**，包括浏览器可访问的本地网络。请只使用模拟数据，不要输入真实、敏感或生产数据。
+- 预览中的表单提交、弹窗、顶层导航和子框架受到限制，依赖这些能力或外部服务的组件可能无法完整运行。
+- 组件代码复制到自己的项目后，不再受预览环境限制。请根据项目需要审查脚本和外部资源，并适配主题、依赖和无障碍要求。
+- 组件代码基于固定的上游版本；少量示例姓名和联系方式已替换为虚构数据。中文化覆盖目录名称与简介，组件代码和演示文案保留原语言。
+
+## 开发与命令行
+
+在包含 Node.js 的项目目录中，可使用本地 CLI：
 
 ```sh
-node scripts/build.mjs
-npm test
+node scripts/cli.mjs list
 node scripts/cli.mjs search 按钮
 node scripts/cli.mjs get 001
 node scripts/cli.mjs tokens
 ```
 
-构建读取本地 vendor 和三份 `translations/`，检查翻译覆盖率并写入 `lib/`，无需联网。`npm test` 运行目录、技能提供器、技能和浏览器预览回归测试；预览测试需要 Chrome。更多测试条件见[使用与开发指南](docs/usage-and-development.md#构建和测试)。
+构建和测试方法、技能资源结构及预览限制，见[使用与开发指南](docs/usage-and-development.md)。
 
 ## 来源与许可
 
-- 上游 [Lucian UX/UI Prompt](https://github.com/Seokwoooo/lucian-uxui-prompt)，固定提交 `8749838ddc0987a0f7356ba9e2968fe419e7e06a`；[许可证](vendor/lucian-uxui-prompt-8749838ddc0987a0f7356ba9e2968fe419e7e06a/LICENSE)。
-- 上游 [Lucian UX/UI Skill](https://github.com/Seokwoooo/lucian-uxui)，固定提交 `36f9a57dac3bee6b74c83a362d51479c3041bde4`；[许可证](vendor/lucian-uxui-36f9a57dac3bee6b74c83a362d51479c3041bde4/LICENSE)。两者均为 MIT，Copyright (c) 2026 Seokwoooo。复制或再分发时保留相关版权和许可声明。
-- 插件自有代码的 MIT 许可证（Copyright (c) 2026 CH3CH3O）保存在根目录 [LICENSE](LICENSE)。
+- 本项目基于 [Lucian UX/UI Prompt](https://github.com/Seokwoooo/lucian-uxui-prompt) 和 [Lucian UX/UI Skill](https://github.com/Seokwoooo/lucian-uxui) 构建。上游作品采用 MIT 许可证，Copyright © 2026 Seokwoooo；请在使用或再分发相关代码时保留版权及许可声明。
+- 本项目新增代码采用 [MIT 许可证](LICENSE)，Copyright © 2026 CH3CH3O。
