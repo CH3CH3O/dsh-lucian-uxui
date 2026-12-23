@@ -9,7 +9,7 @@ test('catalog, translations and licenses are complete',async()=>{
 });
 test('interactive preview keeps sandbox and data warning',async()=>{
  const s=await readFile(new URL('src/client.js',root),'utf8');
- assert.match(s,/sandbox:'allow-scripts'/);assert.doesNotMatch(s,/allow-same-origin|allow-top-navigation|allow-popups/);assert.match(s,/script-src 'unsafe-inline';/);assert.match(s,/form-action 'none'/);assert.match(s,/模拟数据/);
+ assert.match(s,/sandbox:\s*'allow-scripts'/);assert.doesNotMatch(s,/allow-same-origin|allow-top-navigation|allow-popups/);assert.match(s,/script-src 'unsafe-inline';/);assert.match(s,/form-action 'none'/);assert.match(s,/模拟数据/);assert.match(s,/chrome|CSS|dsw-alias-bg-layer-1/);
 });
 test('component samples and generated catalog stay in sync',async()=>{
  const {rows}=JSON.parse(await readFile(new URL('lib/catalog.json',root),'utf8'));
